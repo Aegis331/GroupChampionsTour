@@ -1,0 +1,19 @@
+{
+  "name": "gct",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"],
+  },
+  "vars": { "APP_ENV": "development", "LOG_LEVEL": "debug" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gct-local",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "drizzle",
+      "remote": false,
+    },
+  ],
+}

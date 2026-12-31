@@ -1,0 +1,70 @@
+{
+  "name": "gct",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "26.x",
+    "npm": "11.21.3"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "1.7.3",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.28",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.4",
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261229.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "dependency-cruiser": "18.9.1",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "ws": "8.23.4"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.shared.json && tsc -p tsconfig.client.json && tsc -p tsconfig.server.json && tsc -p tsconfig.tools.json && tsc -p tsconfig.unit.json && tsc -p tsconfig.integration.json && tsc -p tsconfig.react.json",
+    "check:architecture": "depcruise src --config .dependency-cruiser.cjs && node --test tests/architecture/*.test.mjs",
+    "test:unit": "vitest run --config vitest.unit.ts --coverage",
+    "test:client": "vitest run --config vitest.client.ts --coverage",
+    "test:workers": "vitest run --config vitest.workers.ts",
+    "test:watch": "vitest watch --config vitest.unit.ts",
+    "test": "npm run test:unit && npm run test:client && npm run test:workers",
+    "test:smoke": "node tests/smoke/build.mjs",
+    "db:generate": "node scripts/database.mjs generate",
+    "db:check": "node scripts/database.mjs check",
+    "db:migrate:local": "node scripts/database.mjs migrate:local",
+    "db:migrations:list": "node scripts/database.mjs migrations:list",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run check:architecture && npm run test && npm run db:check && npm run build && npm run test:smoke",
+    "check:repository": "node scripts/check-repository.mjs",
+    "check:security": "npm audit --include=dev --audit-level=high",
+    "check:release": "npm run check:repository && npm run check && npm run check:security"
+  }
+}
